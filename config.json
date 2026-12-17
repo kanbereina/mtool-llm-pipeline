@@ -1,0 +1,97 @@
+{
+  "providers": {
+    "deepseek": {
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key": "YOUR_DEEPSEEK_API_KEY",
+      "model": "deepseek-chat",
+      "concurrency": 16,
+      "qps": 0.0,
+      "timeout": 120,
+      "retries": 5,
+      "json_mode": true,
+      "headers": {},
+      "extra_body": {}
+    },
+    "relay": {
+      "base_url": "https://your-relay.example.com/v1",
+      "api_key": "YOUR_RELAY_API_KEY",
+      "model": "gemini-2.5-pro",
+      "concurrency": 8,
+      "qps": 0.0,
+      "timeout": 150,
+      "retries": 5,
+      "json_mode": false,
+      "headers": {},
+      "extra_body": {}
+    },
+    "index_free": {
+      "base_url": "https://index-translate.bilibili.com/v1",
+      "api_key": "none",
+      "model": "Index-Translate-35B-A3B",
+      "concurrency": 6,
+      "qps": 2.0,
+      "timeout": 120,
+      "retries": 5,
+      "json_mode": false,
+      "headers": {
+        "User-Agent": "Index-Translate-Client/1.0"
+      },
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    }
+  },
+  "worldbuild": {
+    "enabled": true,
+    "provider": "deepseek",
+    "enable_character_bible": true,
+    "min_freq": 3,
+    "top_terms": 180,
+    "top_speakers": 20,
+    "samples_per_speaker": 20,
+    "batch_size": 30,
+    "game_context": "现代日本日常剧情与角色互动模拟游戏，侧重日常对话、日程安排、人际关系互动与轻小说风格叙事",
+    "term_categories": [
+      "人名",
+      "称呼",
+      "地点",
+      "机构",
+      "物品",
+      "活动",
+      "术语"
+    ],
+    "pause_for_review": true
+  },
+  "translate": {
+    "enable_dual_bucket": false,
+    "story_provider": "deepseek",
+    "short_provider": "deepseek",
+    "fallback_provider": "index_free",
+    "short_max_chars": 6,
+    "story_batch_size": 40,
+    "story_batch_chars": 2400,
+    "short_batch_size": 30,
+    "short_batch_chars": 900,
+    "context_window": 8,
+    "max_cached_terms": 200,
+    "temperature": 0.25,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "translate_non_jp": false,
+    "skip_file": "skip_rules.txt",
+    "save_interval_batches": 50,
+    "instruction": "现代日常剧情模拟语境：1.对白自然松弛像真人聊天，兼具轻小说日常感与角色个性，严禁古风、玄幻或生硬书面腔；2.精准还原敬语与平语的切换、停顿语气与角色情绪张力，忠实传达原文含义；3.日程指令、互动选项、日常物品与状态提示简洁顺口。",
+    "short_instruction": "现代日常物品、服装、场所、日程指令与状态数值名，用词自然接地气。"
+  },
+  "refine": {
+    "enabled": true,
+    "provider": "relay",
+    "fallback_provider": "index_free",
+    "temperature": 0.3,
+    "max_tokens": 2048,
+    "max_line_len": 0,
+    "style": "重点去除直译机翻腔和生硬敬语，统一各角色口癖、第一人称与相互称呼，使对白自然流畅，忠实保留语气符号与全部控制符。"
+  }
+}
