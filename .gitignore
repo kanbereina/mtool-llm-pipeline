@@ -1,0 +1,8 @@
+# 敏感配置与运行产物
+config.json
+workspace/
+*.ckpt.jsonl
+*.bak
+*.tmp
+__pycache__/
+*.pyc
